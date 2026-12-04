@@ -1,0 +1,95 @@
+<%- include('../partials/header') %>
+
+<section class="series-hero">
+  <div class="series-hero-art">
+    <img src="<%= series.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= series.title %>"
+         onerror="this.src='/images/placeholder-poster.svg'">
+  </div>
+  <div class="series-hero-info">
+    <div class="hero-badges">
+      <% if (series.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+      <% if (series.is_featured) { %><span class="badge featured">FEATURED</span><% } %>
+      <% if (series.year) { %><span class="hero-year"><%= series.year %></span><% } %>
+    </div>
+    <h1><%= series.title %></h1>
+    <p class="detail-desc"><%= series.description || '' %></p>
+    <div class="hero-meta">
+      <% if (series.genres && series.genres.length) { %><span><%= series.genres.join(' · ') %></span><% } %>
+      <span>· <%= seasons.length %> season<%= seasons.length === 1 ? '' : 's' %></span>
+    </div>
+    <div class="detail-actions">
+      <% if (firstEp) { %>
+        <a href="/series/<%= series.id %>/watch/<%= firstEp.id %>" class="btn btn-gold btn-lg">▶ Play S<%= firstEp.season_number %>E<%= firstEp.episode_number %></a>
+      <% } %>
+      <a href="/series" class="btn btn-ghost">← All Series</a>
+    </div>
+  </div>
+</section>
+
+<% seasons.forEach(season => { %>
+<section class="section season-block">
+  <div class="section-header">
+    <h2 class="section-title"><%= season.title || ('Season ' + season.season_number) %></h2>
+    <span class="see-all"><%= season.episodes.length %> episodes</span>
+  </div>
+  <div class="episode-list">
+    <% season.episodes.forEach(ep => { %>
+      <div class="episode-row">
+        <a class="episode-row-main" href="/series/<%= series.id %>/watch/<%= ep.id %>">
+          <div class="ep-num"><%= ep.episode_number %></div>
+          <div class="ep-poster">
+            <img src="<%= ep.poster_url || series.poster_url || '/images/placeholder-poster.svg' %>" alt=""
+                 onerror="this.src='/images/placeholder-poster.svg'">
+            <span class="ep-play">▶</span>
+          </div>
+          <div class="ep-info">
+            <h3>S<%= ep.season_number %>E<%= ep.episode_number %> · <%= ep.title %></h3>
+            <p><%= (ep.description || series.description || '').slice(0, 140) %><%= (ep.description || series.description || '').length > 140 ? '…' : '' %></p>
+          </div>
+        </a>
+        <div class="ep-actions">
+          <% if (ep.duration_sec) { %><span class="ep-meta"><%= Math.round(ep.duration_sec / 60) %> min</span><% } %>
+          <a class="btn btn-ghost btn-sm" href="/series/<%= series.id %>/watch/<%= ep.id %>" title="Play in K STREAMS">▶</a>
+          <button type="button" class="btn btn-gold btn-sm js-ep-download"
+            data-series-id="<%= series.id %>" data-episode-id="<%= ep.id %>"
+            title="Download in K STREAMS">↓</button>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+<% }) %>
+
+<div class="download-panel" id="epInlineDownloads" hidden style="max-width:960px;margin:0 auto 2rem"></div>
+
+<script>
+document.querySelectorAll('.js-ep-download').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const panel = document.getElementById('epInlineDownloads');
+    const sid = btn.dataset.seriesId;
+    const eid = btn.dataset.episodeId;
+    panel.hidden = false;
+    panel.innerHTML = '<p><span class="loading"></span> Loading download options inside K STREAMS…</p>';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    try {
+      const res = await fetch(`/series/${sid}/episode/${eid}/downloads`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Unavailable');
+      const files = data.files || [];
+      if (!files.length) {
+        panel.innerHTML = '<p>No MP4 available for in-app download on this episode.</p>';
+        return;
+      }
+      const sz = b => b ? `${(b / 1048576).toFixed(1)} MB` : '';
+      panel.innerHTML = `<strong>Download “${data.title || 'Episode'}” in K STREAMS</strong>
+        <p class="download-hint">Files are delivered through K STREAMS — they do not open another site.</p>` +
+        files.map(f => `<div class="free-file-choice"><span>${f.name} <small>${sz(f.size)}</small></span>
+          <a class="btn btn-gold btn-sm" href="${f.url}" download>↓ Download MP4</a></div>`).join('');
+    } catch (e) {
+      panel.innerHTML = `<p>${e.message}</p>`;
+    }
+  });
+});
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,40 @@
+# K STREAMS on Render — Docker (Node + ffmpeg + yt-dlp)
+# Dashboard: New + → Blueprint → select this repo
+# Docs: https://render.com/docs/infrastructure-as-code
+
+services:
+  - type: web
+    name: k-streams
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@kstreams.local
+      - key: ADMIN_PASSWORD
+        sync: false
+        value: Admin@KStreams2026!
+      - key: PYTHON_BIN
+        value: python3
+      - key: YOUTUBE_DOWNLOAD_DIR
+        value: /app/data/youtube-downloads
+      - key: YOUTUBE_MAX_CONCURRENT
+        value: "2"
+      - key: YOUTUBE_MAX_FILE_SIZE_MB
+        value: "2048"
+      - key: YOUTUBE_DOWNLOAD_TTL_HOURS
+        value: "168"
+    # Persistent disk keeps the JSON DB + downloads across deploys.
+    # Free-tier disk policies change — if Blueprint rejects disk, remove this
+    # block and use ephemeral /app/data (data resets on every deploy).
+    disk:
+      name: kstreams-data
+      mountPath: /app/data
+      sizeGB: 1

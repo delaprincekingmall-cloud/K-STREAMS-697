@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+<section class="section yt-page">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">YouTube <span>Movies</span></h1>
+      <p class="detail-desc">Search YouTube and watch videos inside K STREAMS. Registered users can download videos they are authorized to download.</p>
+    </div>
+  </div>
+
+  <form id="ytSearchForm" class="yt-search">
+    <input id="ytQuery" type="search" placeholder="Search movies, documentaries, films..." minlength="2" required autocomplete="off">
+    <button class="btn btn-gold" type="submit">Search</button>
+  </form>
+  <p id="ytStatus" class="yt-status" aria-live="polite">Search YouTube to discover videos.</p>
+
+  <div id="ytPlayerWrap" class="yt-player-wrap" hidden>
+    <iframe id="ytPlayer" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <h2 id="ytNowTitle" class="yt-now-title"></h2>
+  </div>
+
+  <div id="ytResults" class="yt-results"></div>
+
+  <% if (user) { %>
+  <section class="yt-user-download" id="ytDownloadSection">
+    <h2>Authorized downloads</h2>
+    <p class="yt-download-help">For videos you own or have explicit permission to download. Downloads are processed by yt-dlp on the server. Only individual YouTube videos are supported.</p>
+
+    <form id="ytDownloadForm" class="yt-download-form">
+      <div class="yt-form-row">
+        <input id="ytDownloadUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+        <select id="ytQuality" aria-label="Quality">
+          <option value="best">Best available (MP4)</option>
+          <option value="1080">1080p</option>
+          <option value="720" selected>720p</option>
+          <option value="480">480p</option>
+          <option value="audio">Audio only</option>
+        </select>
+      </div>
+      <label class="yt-confirm">
+        <input id="ytRights" type="checkbox" required>
+        I own this video or have explicit permission from the rights holder to download it.
+      </label>
+      <button class="btn btn-gold" type="submit">Start download</button>
+    </form>
+
+    <div id="ytActiveJob" class="yt-active-job" hidden>
+      <div class="yt-progress-bar"><div id="ytProgressFill" class="yt-progress-fill" style="width:0%"></div></div>
+      <p id="ytDownloadStatus" class="yt-status" aria-live="polite"></p>
+    </div>
+
+    <div class="yt-my-downloads">
+      <h3>My downloads</h3>
+      <div id="ytDownloadsList" class="yt-downloads-list">
+        <p class="yt-status">Loading…</p>
+      </div>
+    </div>
+  </section>
+  <% } else { %>
+  <section class="yt-login-prompt">
+    <p>Sign in to download videos you are authorized to keep. <a href="/login?redirect=/youtube" class="btn btn-ghost btn-sm">Sign in</a> <a href="/register" class="btn btn-gold btn-sm">Join free</a></p>
+  </section>
+  <% } %>
+</section>
+<script>
+  window.__YT_USER__ = <%= user ? 'true' : 'false' %>;
+</script>
+<script src="/js/youtube.js" defer></script>
+<%- include('partials/footer') %>

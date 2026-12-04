@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<h1 style="margin:1.5rem 0 1rem">My Profile</h1>
+
+<div class="profile-grid">
+  <div class="profile-card">
+    <div class="profile-avatar"><%= profile.username.charAt(0).toUpperCase() %></div>
+    <h2><%= profile.username %></h2>
+    <p class="meta"><%= profile.email %></p>
+    <p>
+      <% if (profile.membership === 'premium') { %>
+        <span class="badge premium">PREMIUM</span>
+      <% } else { %>
+        <span class="badge free">FREE</span>
+      <% } %>
+      <% if (profile.role === 'admin') { %> <span class="badge featured">ADMIN</span><% } %>
+    </p>
+    <p class="meta" style="margin-top:1rem">Member since <%= new Date(profile.created_at).toLocaleDateString() %></p>
+    <% if (profile.membership !== 'premium') { %>
+      <p style="margin-top:1.25rem;font-size:0.9rem;color:var(--text-muted)">Premium access is managed by the platform administrator. Contact support or wait for an upgrade.</p>
+    <% } %>
+  </div>
+
+  <div>
+    <section class="section">
+      <h2 class="section-title">My Watchlist</h2>
+      <% if (!watchlist.length) { %>
+        <p style="color:var(--text-dim)">No saved titles yet. Browse movies and add them to your list.</p>
+      <% } else { %>
+        <div class="movie-row">
+          <% watchlist.forEach(m => { %>
+            <article class="movie-card">
+              <a href="/movies/<%= m.id %>">
+                <div class="poster-wrap">
+                  <img src="<%= m.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= m.title %>" loading="lazy">
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title"><%= m.title %></h3>
+                  <div class="card-meta"><%= m.year || '' %></div>
+                </div>
+              </a>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Watch History</h2>
+      <% if (!history.length) { %>
+        <p style="color:var(--text-dim)">You haven't watched anything yet.</p>
+      <% } else { %>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Title</th><th>Year</th><th>Watched</th></tr>
+            </thead>
+            <tbody>
+              <% history.forEach(h => { %>
+                <tr>
+                  <td><a href="/movies/<%= h.id %>"><%= h.title %></a></td>
+                  <td><%= h.year || '—' %></td>
+                  <td><%= new Date(h.watched_at).toLocaleString() %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

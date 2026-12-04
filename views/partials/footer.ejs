@@ -1,0 +1,19 @@
+</main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">K</span> STREAMS
+        <p>Premium cinematic streaming. Authorized content only.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/movies">Browse</a>
+        <a href="/movies?access=free">Free Titles</a>
+        <a href="/profile">My Account</a>
+        <% if (user && user.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+      </div>
+      <p class="footer-copy">&copy; <%= new Date().getFullYear() %> K STREAMS. All rights reserved. Stream only content you are authorized to distribute.</p>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin">Overview</a>
+    <a href="/admin/movies">Movies</a>
+    <a href="/admin/series" class="active">Series</a>
+    <a href="/admin/servers">Servers</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/settings">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <div class="section-header">
+      <h1><%= series.title %></h1>
+      <div style="display:flex;gap:0.5rem">
+        <a href="/series/<%= series.id %>" class="btn btn-ghost btn-sm" target="_blank">View public →</a>
+        <a href="/admin/series/<%= series.id %>/edit" class="btn btn-ghost btn-sm">Edit</a>
+        <form method="post" action="/admin/series/<%= series.id %>/delete" onsubmit="return confirm('Delete this series and all episodes?')">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem"><%= series.description || '' %></p>
+
+    <h2 class="section-title" style="margin-bottom:0.75rem">Add <span>Season</span></h2>
+    <form method="post" action="/admin/series/<%= series.id %>/seasons" class="admin-form" style="margin-bottom:2rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:end">
+      <div class="form-row" style="margin:0">
+        <label>Season #</label>
+        <input type="number" name="season_number" value="<%= (seasons.length || 0) + 1 %>" min="1" style="width:80px">
+      </div>
+      <div class="form-row" style="margin:0;flex:1">
+        <label>Title</label>
+        <input type="text" name="title" placeholder="Season 1">
+      </div>
+      <button type="submit" class="btn btn-gold">Add Season</button>
+    </form>
+
+    <h2 class="section-title" style="margin-bottom:0.75rem">Add <span>Episode</span></h2>
+    <% if (!seasons.length) { %>
+      <p style="color:var(--text-dim);margin-bottom:1.5rem">Create a season first, then add episodes.</p>
+    <% } else { %>
+    <form method="post" action="/admin/series/<%= series.id %>/episodes" class="admin-form" style="margin-bottom:2rem">
+      <div class="form-row">
+        <label>Season</label>
+        <select name="season_id" required>
+          <% seasons.forEach(s => { %>
+            <option value="<%= s.id %>">S<%= s.season_number %> — <%= s.title %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Episode #</label>
+        <input type="number" name="episode_number" value="1" min="1" required>
+      </div>
+      <div class="form-row">
+        <label>Title *</label>
+        <input type="text" name="title" required>
+      </div>
+      <div class="form-row">
+        <label>Description</label>
+        <textarea name="description" rows="2"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Stream URL (embed or direct MP4)</label>
+        <input type="url" name="stream_url" placeholder="https://archive.org/embed/…">
+      </div>
+      <div class="form-row">
+        <label>Internet Archive ID (for in-app play/download)</label>
+        <input type="text" name="archive_id" placeholder="flash_gordon_ep1">
+      </div>
+      <div class="form-group">
+        <label for="ep_poster_url">Episode poster / thumbnail URL</label>
+        <input type="url" id="ep_poster_url" name="poster_url" placeholder="https://…/episode-thumb.jpg">
+        <small style="color:var(--text-dim);font-size:0.8rem">Paste a picture link — preview shows below and in the episode list.</small>
+        <div class="ks-media-preview poster" data-media-preview="ep_poster_url">
+          <img alt="Episode poster preview" hidden>
+          <div class="ks-media-placeholder">Episode image preview</div>
+          <p class="ks-media-status">Paste an image link to preview</p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ep_screenshot_url">Screenshot URL (optional)</label>
+        <input type="url" id="ep_screenshot_url" name="screenshot_url" placeholder="https://…/screenshot.jpg">
+        <div class="ks-media-preview wide" data-media-preview="ep_screenshot_url">
+          <img alt="Screenshot preview" hidden>
+          <div class="ks-media-placeholder">Screenshot preview</div>
+          <p class="ks-media-status">Paste an image link to preview</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Download URL (optional)</label>
+        <input type="url" name="download_url">
+      </div>
+      <div class="form-row">
+        <label>Server</label>
+        <select name="server_id">
+          <option value="">— Default series server —</option>
+          <% servers.forEach(s => { %>
+            <option value="<%= s.id %>"><%= s.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-row" style="display:flex;gap:1rem;flex-wrap:wrap">
+        <div>
+          <label>Duration (sec)</label>
+          <input type="number" name="duration_sec" style="width:100px">
+        </div>
+        <div>
+          <label>Skip intro ends at (sec)</label>
+          <input type="number" name="intro_end_sec" value="40" style="width:100px">
+        </div>
+        <div>
+          <label>Credits / next-ep starts (sec)</label>
+          <input type="number" name="credits_start_sec" style="width:100px" placeholder="auto near end">
+        </div>
+      </div>
+      <div class="form-row">
+        <label><input type="checkbox" name="is_premium" value="1"> Premium episode</label>
+      </div>
+      <button type="submit" class="btn btn-gold">Add Episode</button>
+    </form>
+    <% } %>
+
+    <h2 class="section-title" style="margin-bottom:0.75rem">Seasons &amp; <span>Episodes</span></h2>
+    <% if (!seasons.length) { %>
+      <p style="color:var(--text-dim)">No seasons yet.</p>
+    <% } %>
+    <% seasons.forEach(season => { %>
+      <div style="margin-bottom:1.5rem;padding:1rem;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+          <strong>S<%= season.season_number %> — <%= season.title %></strong>
+          <form method="post" action="/admin/seasons/<%= season.id %>/delete" onsubmit="return confirm('Delete season and its episodes?')">
+            <button type="submit" class="btn btn-danger btn-sm">Delete season</button>
+          </form>
+        </div>
+        <% if (!season.episodes.length) { %>
+          <p style="color:var(--text-dim);font-size:0.9rem">No episodes.</p>
+        <% } else { %>
+        <table class="admin-table">
+          <thead><tr><th>#</th><th></th><th>Title</th><th>Stream</th><th>IA ID</th><th>Intro</th><th></th></tr></thead>
+          <tbody>
+            <% season.episodes.forEach(ep => { %>
+              <tr>
+                <td><%= ep.episode_number %></td>
+                <td><% if (ep.poster_url) { %><img src="<%= ep.poster_url %>" alt="" class="ks-admin-thumb" onerror="this.style.display='none'"><% } else { %><span class="ks-admin-thumb empty"></span><% } %></td>
+                <td><%= ep.title %></td>
+                <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.8rem"><%= ep.stream_url || '—' %></td>
+                <td style="font-size:0.8rem"><%= ep.archive_id || '—' %></td>
+                <td><%= ep.intro_end_sec || 0 %>s</td>
+                <td>
+                  <a href="/series/<%= series.id %>/watch/<%= ep.id %>" class="btn btn-ghost btn-sm" target="_blank">Play</a>
+                  <form method="post" action="/admin/episodes/<%= ep.id %>/delete" style="display:inline" onsubmit="return confirm('Delete episode?')">
+                    <button type="submit" class="btn btn-danger btn-sm">×</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<script src="/js/admin-media.js" defer></script>
+<%- include('../partials/footer') %>

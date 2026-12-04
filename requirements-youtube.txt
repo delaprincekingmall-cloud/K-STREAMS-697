@@ -1,0 +1,11 @@
+# Python dependencies for K STREAMS YouTube search & authorized downloads
+# Install with:  pip3 install -r requirements-youtube.txt
+# Or:            python3 -m pip install -U yt-dlp
+#
+# ffmpeg is REQUIRED for video+audio merges (otherwise downloads may be silent).
+# Install system package, e.g.:
+#   Ubuntu/Debian:  sudo apt install ffmpeg
+#   Fedora:         sudo dnf install ffmpeg
+#   macOS:          brew install ffmpeg
+#   Windows:        https://ffmpeg.org/download.html  (add to PATH)
+yt-dlp>=2024.1.0

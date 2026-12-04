@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+<section class="section free-catalogue">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Free <span>Movies</span></h1>
+      <p class="detail-desc">Public-domain and Creative Commons films from free sources. Filter by year including 2000s–2026 open titles.</p>
+    </div>
+    <a class="see-all" href="https://archive.org/details/feature_films" target="_blank" rel="noopener noreferrer">Explore the Archive ↗</a>
+  </div>
+
+  <div class="free-catalogue-toolbar">
+    <label class="free-search-label" for="freeMovieSearch">Search</label>
+    <input id="freeMovieSearch" type="search" placeholder="Search titles…" autocomplete="off">
+    <label class="free-sort-label" for="freeMovieYear">Year</label>
+    <select id="freeMovieYear">
+      <option value="">All years</option>
+      <option value="range:2000-2026">2000–2026</option>
+      <option value="range:2010-2026">2010–2026</option>
+      <option value="range:1990-1999">1990s</option>
+      <option value="range:1980-1989">1980s</option>
+      <option value="range:1970-1979">1970s</option>
+      <option value="range:1960-1969">1960s</option>
+      <option value="range:1950-1959">1950s</option>
+      <option value="range:1940-1949">1940s</option>
+      <option value="range:1930-1939">1930s</option>
+      <option value="range:1920-1929">1920s</option>
+      <option value="range:1900-1919">1900–1919</option>
+    </select>
+    <label class="free-sort-label" for="freeMovieSort">Sort</label>
+    <select id="freeMovieSort">
+      <option value="popular">Most popular</option>
+      <option value="newest">Recently added</option>
+      <option value="year">Year (newest)</option>
+    </select>
+    <button class="btn btn-gold" id="freeMovieSearchBtn" type="button">Search</button>
+  </div>
+
+  <div class="free-category-row" aria-label="Filter by genre">
+    <button class="free-chip active" data-genre="all" type="button">All films</button>
+    <button class="free-chip" data-genre="action" type="button">Action</button>
+    <button class="free-chip" data-genre="comedy" type="button">Comedy</button>
+    <button class="free-chip" data-genre="drama" type="button">Drama</button>
+    <button class="free-chip" data-genre="horror" type="button">Horror</button>
+    <button class="free-chip" data-genre="romance" type="button">Romance</button>
+    <button class="free-chip" data-genre="science fiction" type="button">Sci-fi</button>
+    <button class="free-chip" data-genre="western" type="button">Western</button>
+    <button class="free-chip" data-genre="animation" type="button">Animation</button>
+  </div>
+
+  <div class="free-results-line"><span id="freeMovieCount">Loading films…</span><span>External free sources · streamed in K STREAMS</span></div>
+  <div id="freeMovieGrid" class="free-movie-grid" aria-live="polite">
+    <div class="free-loading"><span class="loading"></span> Loading the free movie library…</div>
+  </div>
+  <div id="freeMoviePagination" class="free-pagination"></div>
+
+  <section class="free-sources">
+    <h2>Connected free sources &amp; servers</h2>
+    <p>K STREAMS can use multiple free libraries. Admin → Servers configures additional hosts.</p>
+    <div class="free-source-grid">
+      <a href="https://archive.org/details/feature_films" target="_blank" rel="noopener noreferrer"><strong>Internet Archive</strong><span>Public-domain and CC films.</span></a>
+      <a href="https://studio.blender.org/films/" target="_blank" rel="noopener noreferrer"><strong>Blender Open Movies</strong><span>CC-licensed animated films (2006–2020s).</span></a>
+      <a href="https://commons.wikimedia.org/wiki/Category:Videos" target="_blank" rel="noopener noreferrer"><strong>Wikimedia Commons</strong><span>Free-licensed video files.</span></a>
+      <a href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener noreferrer"><strong>Library of Congress</strong><span>Historic film collections.</span></a>
+      <a href="https://tubitv.com/" target="_blank" rel="noopener noreferrer"><strong>Tubi</strong><span>Free ad-supported streaming (regions vary).</span></a>
+      <a href="https://pluto.tv/" target="_blank" rel="noopener noreferrer"><strong>Pluto TV</strong><span>Free ad-supported channels.</span></a>
+    </div>
+  </section>
+</section>
+<script src="/js/free-movies.js" defer></script>
+<%- include('partials/footer') %>

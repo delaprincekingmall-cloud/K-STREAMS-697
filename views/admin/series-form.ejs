@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin">Overview</a>
+    <a href="/admin/movies">Movies</a>
+    <a href="/admin/series" class="active">Series</a>
+    <a href="/admin/servers">Servers</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/settings">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <h1 style="margin-bottom:1.25rem"><%= series ? 'Edit Series' : 'Add Series' %></h1>
+    <% if (error) { %><p style="color:var(--danger);margin-bottom:1rem"><%= error %></p><% } %>
+    <form method="post" action="<%= series ? '/admin/series/' + series.id : '/admin/series' %>" enctype="multipart/form-data" class="admin-form">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" required value="<%= series ? series.title : '' %>">
+      </div>
+      <div class="form-group">
+        <label for="year">Year</label>
+        <input type="number" id="year" name="year" value="<%= series && series.year ? series.year : '' %>">
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4"><%= series ? (series.description || '') : '' %></textarea>
+      </div>
+
+      <div class="ks-media-fields">
+        <div class="form-group">
+          <label for="poster_url">Poster image URL</label>
+          <input type="url" id="poster_url" name="poster_url" placeholder="https://…/poster.jpg"
+                 value="<%= series ? (series.poster_url || '') : '' %>">
+          <small style="color:var(--text-dim);font-size:0.8rem">Paste a picture link — the real image shows here and on Home / Series.</small>
+          <div class="ks-media-preview poster" data-media-preview="poster_url">
+            <img alt="Poster preview" hidden>
+            <div class="ks-media-placeholder">Poster preview</div>
+            <p class="ks-media-status">Paste an image link to preview</p>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="backdrop_url">Backdrop / banner screenshot URL</label>
+          <input type="url" id="backdrop_url" name="backdrop_url" placeholder="https://…/backdrop.jpg"
+                 value="<%= series ? (series.backdrop_url || '') : '' %>">
+          <div class="ks-media-preview wide" data-media-preview="backdrop_url">
+            <img alt="Backdrop preview" hidden>
+            <div class="ks-media-placeholder">Backdrop preview</div>
+            <p class="ks-media-status">Paste an image link to preview</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="poster">Or upload poster file</label>
+        <input type="file" id="poster" name="poster" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label for="server_id">Server</label>
+        <select id="server_id" name="server_id">
+          <option value="">— None —</option>
+          <% servers.forEach(s => { %>
+            <option value="<%= s.id %>" <%= series && series.server_id == s.id ? 'selected' : '' %>><%= s.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="genres">Genres (comma-separated)</label>
+        <input type="text" id="genres" name="genres" value="<%= series && series.genres ? series.genres.join(', ') : '' %>" placeholder="Action, Sci-Fi">
+      </div>
+      <div class="form-row" style="display:flex;gap:1.5rem">
+        <label><input type="checkbox" name="is_premium" value="1" <%= series && series.is_premium ? 'checked' : '' %>> Premium</label>
+        <label><input type="checkbox" name="is_featured" value="1" <%= series && series.is_featured ? 'checked' : '' %>> Featured</label>
+      </div>
+      <div style="display:flex;gap:0.75rem;margin-top:1rem">
+        <button type="submit" class="btn btn-gold">Save Series</button>
+        <a href="/admin/series" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="/js/admin-media.js" defer></script>
+<%- include('../partials/footer') %>

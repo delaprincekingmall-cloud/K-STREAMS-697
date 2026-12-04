@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin">Overview</a>
+    <a href="/admin/movies">Movies</a>
+    <a href="/admin/series">Series</a>
+    <a href="/admin/servers">Servers</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/settings" class="active">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <h1 style="margin-bottom:1.25rem">Platform Settings</h1>
+    <% if (message) { %><div class="form-success"><%= message %></div><% } %>
+    <form class="admin-form" method="post" action="/admin/settings">
+      <div class="form-group">
+        <label for="site_name">Website Name</label>
+        <input type="text" id="site_name" name="site_name" value="<%= settings.site_name || 'K STREAMS' %>">
+      </div>
+      <div class="form-group">
+        <label for="site_tagline">Tagline</label>
+        <input type="text" id="site_tagline" name="site_tagline" value="<%= settings.site_tagline || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="logo_url">Logo URL</label>
+        <input type="text" id="logo_url" name="logo_url" value="<%= settings.logo_url || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="homepage_hero_title">Homepage Hero Title</label>
+        <input type="text" id="homepage_hero_title" name="homepage_hero_title" value="<%= settings.homepage_hero_title || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="homepage_hero_subtitle">Homepage Hero Subtitle</label>
+        <input type="text" id="homepage_hero_subtitle" name="homepage_hero_subtitle" value="<%= settings.homepage_hero_subtitle || '' %>">
+      </div>
+      <div class="form-group">
+        <label for="membership_info">Membership Info Text</label>
+        <textarea id="membership_info" name="membership_info"><%= settings.membership_info || '' %></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold">Save Settings</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

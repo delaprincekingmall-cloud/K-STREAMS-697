@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>K STREAMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">K</span>
+        <span class="logo-text">STREAMS</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+        <a href="/movies" class="<%= currentPath.startsWith('/movies') ? 'active' : '' %>">Browse</a>
+        <a href="/series" class="<%= currentPath.startsWith('/series') ? 'active' : '' %>">Series</a>
+        <a href="/free-movies" class="<%= currentPath === '/free-movies' ? 'active' : '' %>">Free Movies</a>
+        <a href="/youtube" class="<%= currentPath.startsWith('/youtube') ? 'active' : '' %>">YouTube</a>
+        <% if (user) { %>
+          <a href="/profile">My List</a>
+          <% if (user.role === 'admin') { %>
+            <a href="/admin" class="admin-link">Admin</a>
+          <% } %>
+        <% } %>
+      </nav>
+      <div class="header-actions">
+        <form action="/search" method="get" class="search-form" role="search">
+          <input type="search" name="q" placeholder="Search movies..." aria-label="Search" value="<%= typeof filters !== 'undefined' && filters.q ? filters.q : '' %>">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+        <% if (user) { %>
+          <div class="user-menu">
+            <button class="user-btn" id="userMenuBtn" aria-haspopup="true">
+              <span class="avatar"><%= user.username.charAt(0).toUpperCase() %></span>
+              <span class="user-name"><%= user.username %></span>
+              <% if (user.membership === 'premium') { %><span class="badge premium">PREMIUM</span><% } %>
+            </button>
+            <div class="dropdown" id="userDropdown">
+              <a href="/profile">Profile & History</a>
+              <% if (user.role === 'admin') { %><a href="/admin">Admin Dashboard</a><% } %>
+              <form action="/logout" method="post"><button type="submit">Sign Out</button></form>
+            </div>
+          </div>
+        <% } else { %>
+          <a href="/login" class="btn btn-ghost">Sign In</a>
+          <a href="/register" class="btn btn-gold">Join Free</a>
+        <% } %>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main class="main-content">

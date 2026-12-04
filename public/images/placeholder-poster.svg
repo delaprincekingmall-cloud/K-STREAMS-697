@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <rect fill="#161a22" width="400" height="600"/>
+  <rect fill="#1c212b" x="40" y="180" width="320" height="240" rx="8"/>
+  <text x="200" y="310" fill="#6b7080" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">No Poster</text>
+  <text x="200" y="340" fill="#a67c00" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">K STREAMS</text>
+</svg>

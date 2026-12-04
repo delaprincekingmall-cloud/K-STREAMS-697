@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin">Overview</a>
+    <a href="/admin/movies">Movies</a>
+    <a href="/admin/series" class="active">Series</a>
+    <a href="/admin/servers">Servers</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/settings">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <div class="section-header">
+      <h1>Manage Series</h1>
+      <a href="/admin/series/new" class="btn btn-gold">+ Add Series</a>
+    </div>
+    <% if (!series.length) { %>
+      <p style="color:var(--text-dim)">No series yet. Add one to get started.</p>
+    <% } else { %>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Title</th><th>Year</th><th>Seasons</th><th>Episodes</th><th>Access</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% series.forEach(s => { %>
+            <tr>
+              <td><a href="/admin/series/<%= s.id %>"><%= s.title %></a></td>
+              <td><%= s.year || '—' %></td>
+              <td><%= s.seasons %></td>
+              <td><%= s.episodes %></td>
+              <td><%= s.is_premium ? 'Premium' : 'Free' %></td>
+              <td>
+                <a href="/admin/series/<%= s.id %>" class="btn btn-ghost btn-sm">Manage</a>
+                <a href="/admin/series/<%= s.id %>/edit" class="btn btn-ghost btn-sm">Edit</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

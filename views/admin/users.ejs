@@ -1,0 +1,93 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin">Overview</a>
+    <a href="/admin/movies">Movies</a>
+    <a href="/admin/series">Series</a>
+    <a href="/admin/servers">Servers</a>
+    <a href="/admin/users" class="active">Users</a>
+    <a href="/admin/settings">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <h1 style="margin-bottom:1.25rem">User Management</h1>
+    <form class="filters-bar" method="get" action="/admin/users">
+      <input type="search" name="q" placeholder="Search username or email..." value="<%= filters.q || '' %>">
+      <select name="membership">
+        <option value="">All memberships</option>
+        <option value="free" <%= filters.membership === 'free' ? 'selected' : '' %>>Free</option>
+        <option value="premium" <%= filters.membership === 'premium' ? 'selected' : '' %>>Premium</option>
+      </select>
+      <select name="status">
+        <option value="">All statuses</option>
+        <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Active</option>
+        <option value="suspended" <%= filters.status === 'suspended' ? 'selected' : '' %>>Suspended</option>
+      </select>
+      <button type="submit" class="btn btn-gold btn-sm">Filter</button>
+    </form>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Membership</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+            <tr>
+              <td><strong><%= u.username %></strong></td>
+              <td><%= u.email %></td>
+              <td><%= u.role %></td>
+              <td>
+                <% if (u.membership === 'premium') { %><span class="badge premium">PREMIUM</span>
+                <% } else { %><span class="badge free">FREE</span><% } %>
+              </td>
+              <td><%= u.status %></td>
+              <td><%= new Date(u.created_at).toLocaleDateString() %></td>
+              <td class="actions">
+                <% if (u.role !== 'admin') { %>
+                  <% if (u.membership === 'free') { %>
+                    <form action="/admin/users/<%= u.id %>/membership" method="post" style="display:inline">
+                      <input type="hidden" name="membership" value="premium">
+                      <button type="submit" class="btn btn-gold btn-sm">Upgrade</button>
+                    </form>
+                  <% } else { %>
+                    <form action="/admin/users/<%= u.id %>/membership" method="post" style="display:inline">
+                      <input type="hidden" name="membership" value="free">
+                      <button type="submit" class="btn btn-ghost btn-sm">Downgrade</button>
+                    </form>
+                  <% } %>
+                  <% if (u.status === 'active') { %>
+                    <form action="/admin/users/<%= u.id %>/status" method="post" style="display:inline">
+                      <input type="hidden" name="status" value="suspended">
+                      <button type="submit" class="btn btn-ghost btn-sm">Suspend</button>
+                    </form>
+                  <% } else { %>
+                    <form action="/admin/users/<%= u.id %>/status" method="post" style="display:inline">
+                      <input type="hidden" name="status" value="active">
+                      <button type="submit" class="btn btn-ghost btn-sm">Reactivate</button>
+                    </form>
+                  <% } %>
+                  <form action="/admin/users/<%= u.id %>/delete" method="post" style="display:inline" onsubmit="return confirm('Permanently delete this user?')">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                  </form>
+                <% } else { %>
+                  <span style="color:var(--text-dim);font-size:0.85rem">Admin</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

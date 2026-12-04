@@ -1,0 +1,139 @@
+<%- include('partials/header') %>
+
+<% if (hero) { %>
+<section class="hero hero-netflix" style="--hero-poster: url('<%= hero.poster_url || '/images/placeholder-poster.svg' %>')">
+  <div class="hero-backdrop"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="badge free">FREE</span>
+      <% if (hero.is_featured) { %><span class="badge featured">FEATURED</span><% } %>
+      <% if (hero.year) { %><span class="hero-year"><%= hero.year %></span><% } %>
+    </div>
+    <h1 class="hero-title"><%= hero.title %></h1>
+    <p class="hero-desc"><%= (hero.description || '').slice(0, 180) %><%= (hero.description || '').length > 180 ? '…' : '' %></p>
+    <div class="hero-meta">
+      <% if (hero.genres && hero.genres.length) { %>
+        <span><%= hero.genres.slice(0, 3).join(' · ') %></span>
+      <% } %>
+      <% if (hero.views) { %><span>· <%= Number(hero.views).toLocaleString() %> views</span><% } %>
+    </div>
+    <div class="hero-actions">
+      <a href="/movies/<%= hero.id %>" class="btn btn-gold btn-lg">▶ Play</a>
+      <a href="/movies/<%= hero.id %>" class="btn btn-ghost btn-lg">ℹ More Info</a>
+      <a href="/free-movies" class="btn btn-ghost btn-lg">Browse Free Catalogue</a>
+    </div>
+  </div>
+</section>
+<% } else { %>
+<section class="hero">
+  <div class="hero-content">
+    <h1><%= settings.homepage_hero_title || 'Welcome to K STREAMS' %></h1>
+    <p><%= settings.homepage_hero_subtitle || 'Discover free public-domain cinema and authorized streams.' %></p>
+    <div class="hero-actions">
+      <a href="/movies" class="btn btn-gold">Browse Movies</a>
+      <a href="/free-movies" class="btn btn-ghost">Free Movies</a>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% const rows = [
+  { title: 'Featured <span>Titles</span>', items: featured, href: '/movies?sort=featured' },
+  { title: 'Trending <span>Now</span>', items: trending, href: '/movies?sort=popular' },
+  { title: 'New this <span>Week</span>', items: recent, href: '/movies' },
+  { title: 'Horror &amp; <span>Thrillers</span>', items: horror, href: '/movies?genre=Horror' },
+  { title: 'Comedy <span>Classics</span>', items: comedy, href: '/movies?genre=Comedy' },
+  { title: 'Action &amp; <span>Adventure</span>', items: actionAdventure, href: '/movies?genre=Adventure' },
+  { title: 'Sci-Fi &amp; <span>Fantasy</span>', items: sciFi, href: '/movies?genre=Sci-Fi' },
+  { title: 'Silent &amp; Early <span>Classics</span>', items: classics, href: '/movies' },
+  { title: 'All Free <span>Public-Domain</span>', items: free, href: '/free-movies' }
+]; %>
+
+<% rows.forEach(row => { if (row.items && row.items.length) { %>
+<section class="section row-section">
+  <div class="section-header">
+    <h2 class="section-title"><%- row.title %></h2>
+    <% if (row.href) { %><a href="<%= row.href %>" class="see-all">See all →</a><% } %>
+  </div>
+  <div class="movie-row">
+    <% row.items.forEach(m => { %>
+      <article class="movie-card">
+        <a href="/movies/<%= m.id %>">
+          <div class="poster-wrap">
+            <img src="<%= m.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= m.title %>" loading="lazy"
+                 onerror="this.src='/images/placeholder-poster.svg'">
+            <div class="poster-overlay">
+              <span class="play-icon">▶</span>
+            </div>
+            <div class="poster-badges">
+              <% if (m.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+              <% if (m.is_featured) { %><span class="badge featured">★</span><% } %>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= m.title %></h3>
+            <div class="card-meta">
+              <% if (m.year) { %><span><%= m.year %></span><% } %>
+              <% if (m.genres && m.genres[0]) { %><span>· <%= m.genres[0] %></span><% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% }}) %>
+
+<% const seriesRows = [
+  { title: 'Featured <span>Series</span>', items: typeof featuredSeries !== 'undefined' ? featuredSeries : [], href: '/series' },
+  { title: 'Series &amp; <span>Serials</span>', items: typeof allSeriesRow !== 'undefined' ? allSeriesRow : [], href: '/series' }
+]; %>
+<% seriesRows.forEach(row => { if (row.items && row.items.length) { %>
+<section class="section row-section">
+  <div class="section-header">
+    <h2 class="section-title"><%- row.title %></h2>
+    <a href="<%= row.href %>" class="see-all">See all →</a>
+  </div>
+  <div class="movie-row">
+    <% row.items.forEach(s => { %>
+      <article class="movie-card">
+        <a href="/series/<%= s.id %>">
+          <div class="poster-wrap">
+            <img src="<%= s.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= s.title %>" loading="lazy"
+                 onerror="this.src='/images/placeholder-poster.svg'">
+            <div class="poster-overlay"><span class="play-icon">▶</span></div>
+            <div class="poster-badges">
+              <% if (s.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= s.title %></h3>
+            <div class="card-meta">
+              <% if (s.year) { %><span><%= s.year %></span><% } %>
+              <% if (s.episode_count) { %><span>· <%= s.episode_count %> ep</span><% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% }}) %>
+
+<% if (genres && genres.length) { %>
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Browse by <span>Genre</span></h2>
+  </div>
+  <div class="genre-pills">
+    <% genres.forEach(g => { %>
+      <a href="/movies?genre=<%= encodeURIComponent(g) %>" class="genre-pill"><%= g %></a>
+    <% }) %>
+    <a href="/series" class="genre-pill genre-pill-gold">Series →</a>
+    <a href="/free-movies" class="genre-pill genre-pill-gold">Free Catalogue →</a>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

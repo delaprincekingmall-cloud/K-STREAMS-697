@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin" class="active">Overview</a>
+    <a href="/admin/movies">Movies</a>
+    <a href="/admin/series">Series</a>
+    <a href="/admin/servers">Servers</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/settings">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <h1 style="margin-bottom:1.25rem">Dashboard Overview</h1>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="value"><%= stats.users %></div><div class="label">Users</div></div>
+      <div class="stat-card"><div class="value"><%= stats.movies %></div><div class="label">Movies</div></div>
+      <div class="stat-card"><div class="value"><%= stats.series || 0 %></div><div class="label">Series</div></div>
+      <div class="stat-card"><div class="value"><%= stats.episodes || 0 %></div><div class="label">Episodes</div></div>
+      <div class="stat-card"><div class="value"><%= stats.freeMovies %></div><div class="label">Free Titles</div></div>
+      <div class="stat-card"><div class="value"><%= stats.servers %></div><div class="label">Servers</div></div>
+      <div class="stat-card"><div class="value"><%= stats.premiumMembers %></div><div class="label">Premium Members</div></div>
+    </div>
+
+    <h2 class="section-title" style="margin-bottom:0.75rem">Recent Activity</h2>
+    <% if (!recentLogs.length) { %>
+      <p style="color:var(--text-dim)">No activity logged yet.</p>
+    <% } else { %>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody>
+            <% recentLogs.forEach(l => { %>
+              <tr>
+                <td><%= new Date(l.created_at).toLocaleString() %></td>
+                <td><%= l.username || '—' %></td>
+                <td><%= l.action %></td>
+                <td><%= l.details || '' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

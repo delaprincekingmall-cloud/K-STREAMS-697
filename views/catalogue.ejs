@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+
+<h1 style="margin: 1.5rem 0 1rem; font-size: 1.75rem;">Browse Movies</h1>
+
+<form class="filters-bar" method="get" action="/movies">
+  <input type="search" name="q" placeholder="Search title..." value="<%= filters.q || '' %>">
+  <select name="genre">
+    <option value="">All genres</option>
+    <% genres.forEach(g => { %>
+      <option value="<%= g %>" <%= filters.genre === g ? 'selected' : '' %>><%= g %></option>
+    <% }) %>
+  </select>
+  <select name="year">
+    <option value="">All years</option>
+    <% years.forEach(y => { %>
+      <option value="<%= y %>" <%= String(filters.year) === String(y) ? 'selected' : '' %>><%= y %></option>
+    <% }) %>
+  </select>
+  <select name="yearFrom" title="From year">
+    <option value="">From…</option>
+    <option value="2000" <%= filters.yearFrom === '2000' ? 'selected' : '' %>>2000+</option>
+    <option value="2010" <%= filters.yearFrom === '2010' ? 'selected' : '' %>>2010+</option>
+    <option value="1990" <%= filters.yearFrom === '1990' ? 'selected' : '' %>>1990+</option>
+    <option value="1980" <%= filters.yearFrom === '1980' ? 'selected' : '' %>>1980+</option>
+    <option value="1970" <%= filters.yearFrom === '1970' ? 'selected' : '' %>>1970+</option>
+    <option value="1950" <%= filters.yearFrom === '1950' ? 'selected' : '' %>>1950+</option>
+  </select>
+  <select name="yearTo" title="To year">
+    <option value="">To…</option>
+    <option value="2026" <%= filters.yearTo === '2026' ? 'selected' : '' %>>2026</option>
+    <option value="2019" <%= filters.yearTo === '2019' ? 'selected' : '' %>>2019</option>
+    <option value="2009" <%= filters.yearTo === '2009' ? 'selected' : '' %>>2009</option>
+    <option value="1999" <%= filters.yearTo === '1999' ? 'selected' : '' %>>1999</option>
+  </select>
+  <select name="access">
+    <option value="">Free & Premium</option>
+    <option value="free" <%= filters.access === 'free' ? 'selected' : '' %>>Free only</option>
+    <option value="premium" <%= filters.access === 'premium' ? 'selected' : '' %>>Premium only</option>
+  </select>
+  <select name="sort">
+    <option value="" <%= !filters.sort ? 'selected' : '' %>>Newest</option>
+    <option value="featured" <%= filters.sort === 'featured' ? 'selected' : '' %>>Featured</option>
+    <option value="popular" <%= filters.sort === 'popular' ? 'selected' : '' %>>Popular</option>
+    <option value="title" <%= filters.sort === 'title' ? 'selected' : '' %>>Title A–Z</option>
+    <option value="year" <%= filters.sort === 'year' ? 'selected' : '' %>>Year</option>
+  </select>
+  <button type="submit" class="btn btn-gold btn-sm">Apply</button>
+</form>
+
+<% if (movies.length === 0) { %>
+  <div class="empty-state">
+    <h2>No movies found</h2>
+    <p>Try adjusting your filters or search terms.</p>
+    <a href="/movies" class="btn btn-ghost" style="margin-top:1rem">Clear filters</a>
+  </div>
+<% } else { %>
+  <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:1rem;"><%= pagination.total %> title<%= pagination.total !== 1 ? 's' : '' %></p>
+  <div class="movie-grid">
+    <% movies.forEach(m => { %>
+      <article class="movie-card">
+        <a href="/movies/<%= m.id %>">
+          <div class="poster-wrap">
+            <img src="<%= m.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= m.title %>" loading="lazy">
+            <div class="poster-badges">
+              <% if (m.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= m.title %></h3>
+            <div class="card-meta">
+              <% if (m.year) { %><span><%= m.year %></span><% } %>
+              <% if (m.genres && m.genres[0]) { %><span>· <%= m.genres.slice(0,2).join(', ') %></span><% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+
+  <% if (pagination.totalPages > 1) { %>
+    <nav class="pagination">
+      <% if (pagination.page > 1) { %>
+        <a href="/movies?<%= new URLSearchParams({...filters, page: pagination.page - 1}).toString() %>">← Prev</a>
+      <% } %>
+      <% for (let i = 1; i <= pagination.totalPages; i++) { %>
+        <% if (i === pagination.page) { %>
+          <span class="current"><%= i %></span>
+        <% } else if (i === 1 || i === pagination.totalPages || Math.abs(i - pagination.page) <= 2) { %>
+          <a href="/movies?<%= new URLSearchParams({...filters, page: i}).toString() %>"><%= i %></a>
+        <% } %>
+      <% } %>
+      <% if (pagination.page < pagination.totalPages) { %>
+        <a href="/movies?<%= new URLSearchParams({...filters, page: pagination.page + 1}).toString() %>">Next →</a>
+      <% } %>
+    </nav>
+  <% } %>
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,90 @@
+<%- include('partials/header') %>
+
+<% if (movie.backdrop_url) { %>
+<div class="detail-backdrop" style="background-image:url('<%= movie.backdrop_url %>')"></div>
+<% } %>
+
+<div class="movie-detail">
+  <div class="detail-poster">
+    <img src="<%= movie.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= movie.title %>"
+         onerror="this.src='/images/placeholder-poster.svg'">
+  </div>
+  <div class="detail-info">
+    <h1><%= movie.title %></h1>
+    <div class="detail-meta">
+      <% if (movie.year) { %><span><%= movie.year %></span><% } %>
+      <% if (movie.genres && movie.genres.length) { %>
+        <span>· <%= movie.genres.join(' · ') %></span>
+      <% } %>
+      <% if (movie.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+      <% if (movie.is_featured) { %><span class="badge featured">FEATURED</span><% } %>
+    </div>
+    <p class="detail-desc"><%= movie.description || 'No description available.' %></p>
+    <div class="detail-actions">
+      <% if (canWatch) { %>
+        <button class="btn btn-gold" id="playBtn" type="button"
+          data-movie-id="<%= movie.id %>"
+          data-movie-title="<%= movie.title.replace(/"/g, '&quot;') %>">
+          ▶ Play in K STREAMS
+        </button>
+        <button class="btn btn-ghost" id="downloadBtn" type="button" data-movie-id="<%= movie.id %>">
+          ↓ Download in K STREAMS
+        </button>
+      <% } else if (!isLoggedIn) { %>
+        <a href="/login?redirect=/movies/<%= movie.id %>" class="btn btn-gold">Sign in to Watch</a>
+      <% } else { %>
+        <a href="/profile" class="btn btn-gold">Upgrade to Premium to Watch</a>
+      <% } %>
+      <% if (isLoggedIn) { %>
+        <button class="btn btn-ghost" data-watchlist="<%= movie.id %>"><%= inWatchlist ? '✓ In My List' : '+ My List' %></button>
+      <% } %>
+    </div>
+    <div id="downloadPanel" class="download-panel" hidden></div>
+  </div>
+</div>
+
+<% if (canWatch) { %>
+<section class="player-section" id="playerSection">
+  <div id="playerContainer" class="player-message">
+    <h3>Ready to play inside K STREAMS</h3>
+    <p>Click <strong>Play in K STREAMS</strong> to stream this title without leaving the site.</p>
+  </div>
+</section>
+<% } else if (isLoggedIn && !canWatch) { %>
+<section class="player-section">
+  <div class="player-message">
+    <h3>Premium Title</h3>
+    <p>This movie requires a Premium membership. An administrator can upgrade your account.</p>
+    <a href="/profile" class="btn btn-gold" style="margin-top:1rem">View Membership</a>
+  </div>
+</section>
+<% } %>
+
+<% if (related && related.length) { %>
+<section class="section" style="margin-top:2.5rem">
+  <div class="section-header">
+    <h2 class="section-title">More Like <span>This</span></h2>
+  </div>
+  <div class="movie-row">
+    <% related.forEach(m => { %>
+      <article class="movie-card">
+        <a href="/movies/<%= m.id %>">
+          <div class="poster-wrap">
+            <img src="<%= m.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= m.title %>" loading="lazy"
+                 onerror="this.src='/images/placeholder-poster.svg'">
+            <div class="poster-badges">
+              <% if (m.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= m.title %></h3>
+            <div class="card-meta"><% if (m.year) { %><span><%= m.year %></span><% } %></div>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

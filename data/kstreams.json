@@ -1,0 +1,1985 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@kstreams.local",
+      "password_hash": "$2a$12$9lhnMJ6Y15lCdAUagYiZkeRXl3bbou13DMbLutGpK7LSe0IVddqhK",
+      "role": "admin",
+      "membership": "premium",
+      "status": "active",
+      "created_at": "2026-12-04T11:36:17.481Z",
+      "updated_at": "2026-12-04T11:36:17.482Z"
+    }
+  ],
+  "movies": [
+    {
+      "id": 1,
+      "title": "Night of the Living Dead",
+      "year": 1968,
+      "description": "George A. Romero's landmark zombie horror. A group of strangers barricade themselves in a farmhouse as the dead rise. Classic public-domain release.",
+      "poster_url": "https://archive.org/services/img/night_of_the_living_dead",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/night_of_the_living_dead",
+      "download_url": "https://archive.org/download/night_of_the_living_dead/",
+      "source_url": "https://archive.org/details/night_of_the_living_dead",
+      "views": 9800,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 2,
+      "title": "His Girl Friday",
+      "year": 1940,
+      "description": "Howard Hawks' lightning-fast screwball comedy. A newspaper editor schemes to keep his star reporter (and ex-wife) on one last story.",
+      "poster_url": "https://archive.org/services/img/his_girl_friday",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/his_girl_friday",
+      "download_url": "https://archive.org/download/his_girl_friday/",
+      "source_url": "https://archive.org/details/his_girl_friday",
+      "views": 8700,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 3,
+      "title": "The Cabinet of Dr. Caligari",
+      "year": 1920,
+      "description": "The definitive German Expressionist horror classic. A hypnotist uses a somnambulist to commit murders in a twisted, angular world.",
+      "poster_url": "https://archive.org/services/img/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+      "download_url": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/",
+      "source_url": "https://archive.org/details/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari",
+      "views": 7600,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 4,
+      "title": "Nosferatu",
+      "year": 1922,
+      "description": "F.W. Murnau's unofficial Dracula adaptation. Count Orlok brings plague and terror to a quiet German town. Silent masterpiece.",
+      "poster_url": "https://archive.org/services/img/Nosferatu",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Nosferatu",
+      "download_url": "https://archive.org/download/Nosferatu/",
+      "source_url": "https://archive.org/details/Nosferatu",
+      "views": 9200,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 5,
+      "title": "The Phantom of the Opera",
+      "year": 1925,
+      "description": "Lon Chaney's unforgettable performance as the masked Phantom haunting the Paris Opera House. Silent gothic classic.",
+      "poster_url": "https://archive.org/services/img/ThePhantomoftheOpera",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/ThePhantomoftheOpera",
+      "download_url": "https://archive.org/download/ThePhantomoftheOpera/",
+      "source_url": "https://archive.org/details/ThePhantomoftheOpera",
+      "views": 8100,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 6,
+      "title": "Plan 9 from Outer Space",
+      "year": 1959,
+      "description": "Ed Wood's infamous cult sci-fi. Aliens resurrect the dead to stop humanity from destroying the universe. So-bad-it's-good legend.",
+      "poster_url": "https://archive.org/services/img/plan-9-from-outer-space-1959",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/plan-9-from-outer-space-1959",
+      "download_url": "https://archive.org/download/plan-9-from-outer-space-1959/",
+      "source_url": "https://archive.org/details/plan-9-from-outer-space-1959",
+      "views": 5400,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 7,
+      "title": "House on Haunted Hill",
+      "year": 1959,
+      "description": "Vincent Price offers $10,000 to anyone who can survive a night in a haunted mansion. Classic William Castle gimmick thriller.",
+      "poster_url": "https://archive.org/services/img/house_on_haunted_hill_ipod",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/house_on_haunted_hill_ipod",
+      "download_url": "https://archive.org/download/house_on_haunted_hill_ipod/",
+      "source_url": "https://archive.org/details/house_on_haunted_hill_ipod",
+      "views": 6800,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 8,
+      "title": "Reefer Madness",
+      "year": 1938,
+      "description": "The notorious anti-marijuana propaganda film that became a cult comedy classic. \"Tell your children\" about the dangers of \"marihuana\".",
+      "poster_url": "https://archive.org/services/img/reefer_madness1938",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/reefer_madness1938",
+      "download_url": "https://archive.org/download/reefer_madness1938/",
+      "source_url": "https://archive.org/details/reefer_madness1938",
+      "views": 6200,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 9,
+      "title": "Charade",
+      "year": 1963,
+      "description": "Audrey Hepburn and Cary Grant in a stylish Parisian romantic thriller. Often called the best Hitchcock film Hitchcock never made.",
+      "poster_url": "https://archive.org/services/img/Charade",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Charade",
+      "download_url": "https://archive.org/download/Charade/",
+      "source_url": "https://archive.org/details/Charade",
+      "views": 7500,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 10,
+      "title": "Detour",
+      "year": 1945,
+      "description": "Ultralow-budget film-noir masterpiece. A hitchhiker's life spirals into nightmare after a chance encounter. Pure fatalism.",
+      "poster_url": "https://archive.org/services/img/Detour",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Detour",
+      "download_url": "https://archive.org/download/Detour/",
+      "source_url": "https://archive.org/details/Detour",
+      "views": 4100,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 11,
+      "title": "The Stranger",
+      "year": 1946,
+      "description": "Orson Welles directs and stars as a Nazi war criminal hiding in a quiet American town. Tense postwar thriller.",
+      "poster_url": "https://archive.org/services/img/TheStranger_0",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/TheStranger_0",
+      "download_url": "https://archive.org/download/TheStranger_0/",
+      "source_url": "https://archive.org/details/TheStranger_0",
+      "views": 3900,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 12,
+      "title": "Suddenly",
+      "year": 1954,
+      "description": "Frank Sinatra as a cold-blooded assassin who takes a family hostage while waiting to kill the President. Tight, suspenseful B-noir.",
+      "poster_url": "https://archive.org/services/img/suddenly",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/suddenly",
+      "download_url": "https://archive.org/download/suddenly/",
+      "source_url": "https://archive.org/details/suddenly",
+      "views": 3600,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 13,
+      "title": "McLintock!",
+      "year": 1963,
+      "description": "John Wayne comedy-western. A cattle baron battles his estranged wife, a rival rancher, and Native American rights issues with broad humour.",
+      "poster_url": "https://archive.org/services/img/mclintok_widescreen",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/mclintok_widescreen",
+      "download_url": "https://archive.org/download/mclintok_widescreen/",
+      "source_url": "https://archive.org/details/mclintok_widescreen",
+      "views": 4800,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 14,
+      "title": "Gulliver's Travels",
+      "year": 1939,
+      "description": "Max Fleischer's colourful animated feature based on Swift's satire. Lilliputians and giants in a vibrant Technicolor adventure.",
+      "poster_url": "https://archive.org/services/img/gullivers_travels1939",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/gullivers_travels1939",
+      "download_url": "https://archive.org/download/gullivers_travels1939/",
+      "source_url": "https://archive.org/details/gullivers_travels1939",
+      "views": 5200,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 15,
+      "title": "The Lost World",
+      "year": 1925,
+      "description": "Stop-motion dinosaurs! Arthur Conan Doyle's adventure brought to life by Willis O'Brien years before King Kong.",
+      "poster_url": "https://archive.org/services/img/lost_world",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/lost_world",
+      "download_url": "https://archive.org/download/lost_world/",
+      "source_url": "https://archive.org/details/lost_world",
+      "views": 4500,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 16,
+      "title": "20,000 Leagues Under the Sea",
+      "year": 1916,
+      "description": "Early silent adaptation of Jules Verne's submarine classic. One of the first feature-length science-fiction films.",
+      "poster_url": "https://archive.org/services/img/20000LeaguesUndertheSea",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/20000LeaguesUndertheSea",
+      "download_url": "https://archive.org/download/20000LeaguesUndertheSea/",
+      "source_url": "https://archive.org/details/20000LeaguesUndertheSea",
+      "views": 3100,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 17,
+      "title": "Sita Sings the Blues",
+      "year": 2008,
+      "description": "Nina Paley's award-winning animated retelling of the Ramayana interwoven with 1920s jazz. Creative Commons licensed masterpiece.",
+      "poster_url": "https://archive.org/services/img/Sita_Sings_the_Blues",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Sita_Sings_the_Blues",
+      "download_url": "https://archive.org/download/Sita_Sings_the_Blues/",
+      "source_url": "https://archive.org/details/Sita_Sings_the_Blues",
+      "views": 7100,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 18,
+      "title": "Jungle Book",
+      "year": 1942,
+      "description": "Sabu stars in this lush Technicolor live-action version of Kipling's tales. Exotic adventure from the Korda brothers.",
+      "poster_url": "https://archive.org/services/img/JungleBook",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/JungleBook",
+      "download_url": "https://archive.org/download/JungleBook/",
+      "source_url": "https://archive.org/details/JungleBook",
+      "views": 4300,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 19,
+      "title": "Dressed to Kill",
+      "year": 1946,
+      "description": "Basil Rathbone as Sherlock Holmes in one of the later Universal entries. Music boxes hide a deadly secret.",
+      "poster_url": "https://archive.org/services/img/dressed_to_kill",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/dressed_to_kill",
+      "download_url": "https://archive.org/download/dressed_to_kill/",
+      "source_url": "https://archive.org/details/dressed_to_kill",
+      "views": 2800,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.486Z"
+    },
+    {
+      "id": 20,
+      "title": "Abraham Lincoln",
+      "year": 1930,
+      "description": "D.W. Griffith's sound-era biopic of the 16th President, starring Walter Huston. Ambitious early talkie epic.",
+      "poster_url": "https://archive.org/services/img/abraham_lincoln",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/abraham_lincoln",
+      "download_url": "https://archive.org/download/abraham_lincoln/",
+      "source_url": "https://archive.org/details/abraham_lincoln",
+      "views": 2200,
+      "created_at": "2026-12-04T11:36:17.486Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 21,
+      "title": "Voyage to the Planet of Prehistoric Women",
+      "year": 1967,
+      "description": "Cult sci-fi featuring Venusian women and a stranded Earth crew. Low-budget Roger Corman / Peter Bogdanovich oddity.",
+      "poster_url": "https://archive.org/services/img/VoyagetothePlanetofPrehistoricWomen",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/VoyagetothePlanetofPrehistoricWomen",
+      "download_url": "https://archive.org/download/VoyagetothePlanetofPrehistoricWomen/",
+      "source_url": "https://archive.org/details/VoyagetothePlanetofPrehistoricWomen",
+      "views": 3400,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 22,
+      "title": "Bloody Pit of Horror",
+      "year": 1965,
+      "description": "Italian gothic horror. A sadistic nobleman traps models in his castle of torture. Campy, colourful, and delightfully over-the-top.",
+      "poster_url": "https://archive.org/services/img/BloodyPitOfHorror",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/BloodyPitOfHorror",
+      "download_url": "https://archive.org/download/BloodyPitOfHorror/",
+      "source_url": "https://archive.org/details/BloodyPitOfHorror",
+      "views": 2900,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 23,
+      "title": "My Favorite Brunette",
+      "year": 1947,
+      "description": "Bob Hope plays a baby photographer mistaken for a hard-boiled private eye. Classic Hope–Dorothy Lamour comedy-mystery.",
+      "poster_url": "https://archive.org/services/img/my_favorite_brunette",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/my_favorite_brunette",
+      "download_url": "https://archive.org/download/my_favorite_brunette/",
+      "source_url": "https://archive.org/details/my_favorite_brunette",
+      "views": 3300,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 24,
+      "title": "Tarzan's Revenge",
+      "year": 1938,
+      "description": "Glenn Morris as Tarzan rescues a young woman from a wicked African ruler. Classic jungle serial-style adventure.",
+      "poster_url": "https://archive.org/services/img/tarzans_revenge",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/tarzans_revenge",
+      "download_url": "https://archive.org/download/tarzans_revenge/",
+      "source_url": "https://archive.org/details/tarzans_revenge",
+      "views": 2600,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 25,
+      "title": "The Pied Piper of Hamelin",
+      "year": 1957,
+      "description": "Van Johnson stars in this colourful musical retelling of the classic folk tale. Family-friendly fantasy.",
+      "poster_url": "https://archive.org/services/img/The_Pied_Piper_of_Hamelin",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/The_Pied_Piper_of_Hamelin",
+      "download_url": "https://archive.org/download/The_Pied_Piper_of_Hamelin/",
+      "source_url": "https://archive.org/details/The_Pied_Piper_of_Hamelin",
+      "views": 2700,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 26,
+      "title": "Elephants Dream",
+      "year": 2006,
+      "description": "The first open movie from the Blender Foundation. Two men explore a surreal mechanical world. Creative Commons licensed.",
+      "poster_url": "https://archive.org/services/img/ElephantsDream",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/ElephantsDream",
+      "download_url": "https://archive.org/download/ElephantsDream/",
+      "source_url": "https://archive.org/details/ElephantsDream",
+      "views": 8900,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 27,
+      "title": "Big Buck Bunny",
+      "year": 2008,
+      "description": "Blender Foundation open movie. A giant rabbit decides to teach bullying rodents a lesson. Family-friendly CC animation.",
+      "poster_url": "https://archive.org/services/img/big_buck_bunny_1080p_stereo",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/big_buck_bunny_1080p_stereo",
+      "download_url": "https://archive.org/download/big_buck_bunny_1080p_stereo/",
+      "source_url": "https://archive.org/details/big_buck_bunny_1080p_stereo",
+      "views": 9500,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 28,
+      "title": "Sintel",
+      "year": 2010,
+      "description": "Blender open movie about a lone girl searching for her lost dragon companion. Stunning CC-licensed fantasy short/featurette.",
+      "poster_url": "https://archive.org/services/img/Sintel",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Sintel",
+      "download_url": "https://archive.org/download/Sintel/",
+      "source_url": "https://archive.org/details/Sintel",
+      "views": 9100,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 29,
+      "title": "Tears of Steel",
+      "year": 2012,
+      "description": "Blender Foundation live-action / VFX open movie set in a robot-occupied Amsterdam. CC BY licensed.",
+      "poster_url": "https://archive.org/services/img/Tears-of-Steel",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Tears-of-Steel",
+      "download_url": "https://archive.org/download/Tears-of-Steel/",
+      "source_url": "https://archive.org/details/Tears-of-Steel",
+      "views": 7200,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 30,
+      "title": "Caminandes 1: Llama Drama",
+      "year": 2013,
+      "description": "Blender open short. A llama tries to cross a busy road in Patagonia. Fun, free CC animation.",
+      "poster_url": "https://archive.org/services/img/Caminandes1LlamaDrama",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Caminandes1LlamaDrama",
+      "download_url": "https://archive.org/download/Caminandes1LlamaDrama/",
+      "source_url": "https://archive.org/details/Caminandes1LlamaDrama",
+      "views": 4800,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 31,
+      "title": "Caminandes 2: Gran Dillama",
+      "year": 2013,
+      "description": "Blender open short. The llama faces an electric fence and other obstacles. CC licensed.",
+      "poster_url": "https://archive.org/services/img/Caminandes2GranDillama",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/Caminandes2GranDillama",
+      "download_url": "https://archive.org/download/Caminandes2GranDillama/",
+      "source_url": "https://archive.org/details/Caminandes2GranDillama",
+      "views": 4600,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 32,
+      "title": "Caminandes 3: Llamigos",
+      "year": 2016,
+      "description": "Blender open short. Two llamas compete for a coveted treat. CC licensed.",
+      "poster_url": "https://archive.org/services/img/CaminandesLlamigos",
+      "is_premium": 0,
+      "is_featured": 0,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/CaminandesLlamigos",
+      "download_url": "https://archive.org/download/CaminandesLlamigos/",
+      "source_url": "https://archive.org/details/CaminandesLlamigos",
+      "views": 4500,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 33,
+      "title": "Cosmos Laundromat: First Cycle",
+      "year": 2015,
+      "description": "Blender open movie pilot. A depressed sheep is offered a chance to escape his dull life. CC BY.",
+      "poster_url": "https://archive.org/services/img/CosmosLaundromatFirstCycle",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/CosmosLaundromatFirstCycle",
+      "download_url": "https://archive.org/download/CosmosLaundromatFirstCycle/",
+      "source_url": "https://archive.org/details/CosmosLaundromatFirstCycle",
+      "views": 6800,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 34,
+      "title": "Coffee Run",
+      "year": 2020,
+      "description": "Blender open movie short. A high-speed chase through a futuristic city for a cup of coffee. CC licensed.",
+      "poster_url": "https://archive.org/services/img/coffee-run",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/coffee-run",
+      "download_url": "https://archive.org/download/coffee-run/",
+      "source_url": "https://archive.org/details/coffee-run",
+      "views": 5200,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    },
+    {
+      "id": 35,
+      "title": "Sprite Fright",
+      "year": 2021,
+      "description": "Blender open movie. Teenagers vs garden gnomes in a horror-comedy short. CC BY licensed.",
+      "poster_url": "https://archive.org/services/img/sprite-fright",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "stream_path": null,
+      "stream_url": "https://archive.org/embed/sprite-fright",
+      "download_url": "https://archive.org/download/sprite-fright/",
+      "source_url": "https://archive.org/details/sprite-fright",
+      "views": 5600,
+      "created_at": "2026-12-04T11:36:17.487Z",
+      "updated_at": "2026-12-04T11:36:17.487Z"
+    }
+  ],
+  "genres": [
+    {
+      "id": 1,
+      "name": "Action"
+    },
+    {
+      "id": 2,
+      "name": "Adventure"
+    },
+    {
+      "id": 3,
+      "name": "Animation"
+    },
+    {
+      "id": 4,
+      "name": "Comedy"
+    },
+    {
+      "id": 5,
+      "name": "Crime"
+    },
+    {
+      "id": 6,
+      "name": "Documentary"
+    },
+    {
+      "id": 7,
+      "name": "Drama"
+    },
+    {
+      "id": 8,
+      "name": "Fantasy"
+    },
+    {
+      "id": 9,
+      "name": "Horror"
+    },
+    {
+      "id": 10,
+      "name": "Mystery"
+    },
+    {
+      "id": 11,
+      "name": "Romance"
+    },
+    {
+      "id": 12,
+      "name": "Sci-Fi"
+    },
+    {
+      "id": 13,
+      "name": "Thriller"
+    },
+    {
+      "id": 14,
+      "name": "War"
+    },
+    {
+      "id": 15,
+      "name": "Western"
+    },
+    {
+      "id": 16,
+      "name": "Family"
+    }
+  ],
+  "servers": [
+    {
+      "id": 1,
+      "name": "Internet Archive Public-Domain Library",
+      "base_url": "https://archive.org",
+      "type": "embed",
+      "notes": "Public-domain / freely licensed catalogue. Check each item page for its rights statement and available download formats.",
+      "is_active": 1,
+      "created_at": "2026-12-04T11:36:17.485Z",
+      "updated_at": "2026-12-04T11:36:17.485Z"
+    },
+    {
+      "id": 2,
+      "name": "Blender Open Movies",
+      "base_url": "https://studio.blender.org",
+      "type": "mp4",
+      "notes": "CC-licensed open animated films from the Blender Foundation (also mirrored on Archive.org).",
+      "is_active": 1,
+      "created_at": "2026-12-04T11:36:17.485Z",
+      "updated_at": "2026-12-04T11:36:17.485Z"
+    },
+    {
+      "id": 3,
+      "name": "Wikimedia Commons Video",
+      "base_url": "https://commons.wikimedia.org",
+      "type": "direct",
+      "notes": "Free-licensed and public-domain video files.",
+      "is_active": 1,
+      "created_at": "2026-12-04T11:36:17.485Z",
+      "updated_at": "2026-12-04T11:36:17.485Z"
+    },
+    {
+      "id": 4,
+      "name": "Library of Congress AV",
+      "base_url": "https://www.loc.gov",
+      "type": "other",
+      "notes": "Historic films and curated audiovisual collections.",
+      "is_active": 1,
+      "created_at": "2026-12-04T11:36:17.485Z",
+      "updated_at": "2026-12-04T11:36:17.485Z"
+    },
+    {
+      "id": 5,
+      "name": "Direct MP4 / HLS CDN",
+      "base_url": "https://",
+      "type": "mp4",
+      "notes": "Generic direct stream host — set full stream_url on each title.",
+      "is_active": 1,
+      "created_at": "2026-12-04T11:36:17.485Z",
+      "updated_at": "2026-12-04T11:36:17.485Z"
+    },
+    {
+      "id": 6,
+      "name": "YouTube (via K STREAMS tools)",
+      "base_url": "https://www.youtube.com",
+      "type": "other",
+      "notes": "Search & authorized downloads handled by the YouTube module.",
+      "is_active": 1,
+      "created_at": "2026-12-04T11:36:17.485Z",
+      "updated_at": "2026-12-04T11:36:17.485Z"
+    }
+  ],
+  "movie_genres": [
+    {
+      "movie_id": 1,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 1,
+      "genre_id": 13
+    },
+    {
+      "movie_id": 2,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 2,
+      "genre_id": 11
+    },
+    {
+      "movie_id": 3,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 3,
+      "genre_id": 10
+    },
+    {
+      "movie_id": 4,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 4,
+      "genre_id": 8
+    },
+    {
+      "movie_id": 5,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 5,
+      "genre_id": 7
+    },
+    {
+      "movie_id": 6,
+      "genre_id": 12
+    },
+    {
+      "movie_id": 6,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 7,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 7,
+      "genre_id": 13
+    },
+    {
+      "movie_id": 8,
+      "genre_id": 7
+    },
+    {
+      "movie_id": 8,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 9,
+      "genre_id": 11
+    },
+    {
+      "movie_id": 9,
+      "genre_id": 13
+    },
+    {
+      "movie_id": 9,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 10,
+      "genre_id": 5
+    },
+    {
+      "movie_id": 10,
+      "genre_id": 13
+    },
+    {
+      "movie_id": 11,
+      "genre_id": 5
+    },
+    {
+      "movie_id": 11,
+      "genre_id": 13
+    },
+    {
+      "movie_id": 11,
+      "genre_id": 7
+    },
+    {
+      "movie_id": 12,
+      "genre_id": 5
+    },
+    {
+      "movie_id": 12,
+      "genre_id": 13
+    },
+    {
+      "movie_id": 13,
+      "genre_id": 15
+    },
+    {
+      "movie_id": 13,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 14,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 14,
+      "genre_id": 16
+    },
+    {
+      "movie_id": 14,
+      "genre_id": 2
+    },
+    {
+      "movie_id": 15,
+      "genre_id": 2
+    },
+    {
+      "movie_id": 15,
+      "genre_id": 12
+    },
+    {
+      "movie_id": 15,
+      "genre_id": 8
+    },
+    {
+      "movie_id": 16,
+      "genre_id": 2
+    },
+    {
+      "movie_id": 16,
+      "genre_id": 12
+    },
+    {
+      "movie_id": 17,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 17,
+      "genre_id": 7
+    },
+    {
+      "movie_id": 18,
+      "genre_id": 2
+    },
+    {
+      "movie_id": 18,
+      "genre_id": 16
+    },
+    {
+      "movie_id": 19,
+      "genre_id": 10
+    },
+    {
+      "movie_id": 19,
+      "genre_id": 5
+    },
+    {
+      "movie_id": 20,
+      "genre_id": 7
+    },
+    {
+      "movie_id": 20,
+      "genre_id": 14
+    },
+    {
+      "movie_id": 21,
+      "genre_id": 12
+    },
+    {
+      "movie_id": 21,
+      "genre_id": 2
+    },
+    {
+      "movie_id": 22,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 23,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 23,
+      "genre_id": 10
+    },
+    {
+      "movie_id": 24,
+      "genre_id": 2
+    },
+    {
+      "movie_id": 24,
+      "genre_id": 1
+    },
+    {
+      "movie_id": 25,
+      "genre_id": 16
+    },
+    {
+      "movie_id": 25,
+      "genre_id": 8
+    },
+    {
+      "movie_id": 26,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 26,
+      "genre_id": 12
+    },
+    {
+      "movie_id": 26,
+      "genre_id": 8
+    },
+    {
+      "movie_id": 27,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 27,
+      "genre_id": 16
+    },
+    {
+      "movie_id": 27,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 28,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 28,
+      "genre_id": 8
+    },
+    {
+      "movie_id": 28,
+      "genre_id": 2
+    },
+    {
+      "movie_id": 29,
+      "genre_id": 12
+    },
+    {
+      "movie_id": 29,
+      "genre_id": 1
+    },
+    {
+      "movie_id": 29,
+      "genre_id": 7
+    },
+    {
+      "movie_id": 30,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 30,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 30,
+      "genre_id": 16
+    },
+    {
+      "movie_id": 31,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 31,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 31,
+      "genre_id": 16
+    },
+    {
+      "movie_id": 32,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 32,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 32,
+      "genre_id": 16
+    },
+    {
+      "movie_id": 33,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 33,
+      "genre_id": 8
+    },
+    {
+      "movie_id": 33,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 34,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 34,
+      "genre_id": 1
+    },
+    {
+      "movie_id": 34,
+      "genre_id": 4
+    },
+    {
+      "movie_id": 35,
+      "genre_id": 3
+    },
+    {
+      "movie_id": 35,
+      "genre_id": 9
+    },
+    {
+      "movie_id": 35,
+      "genre_id": 4
+    }
+  ],
+  "watch_history": [],
+  "watchlist": [],
+  "youtube_downloads": [],
+  "series": [
+    {
+      "id": 1,
+      "title": "Flash Gordon Conquers the Universe",
+      "year": 1940,
+      "description": "Buster Crabbe returns as Flash Gordon in this classic Universal serial. Verified public-domain chapters with playable MP4s on the Internet Archive.",
+      "poster_url": "https://archive.org/services/img/flash_gordon_ep1",
+      "backdrop_url": "",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "views": 4232,
+      "created_at": "2026-12-04T11:36:17.489Z",
+      "updated_at": "2026-12-04T11:36:17.489Z",
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Zorro's Black Whip",
+      "year": 1944,
+      "description": "Republic serial. A masked heroine protects a frontier town. Each chapter streams from verified Internet Archive MP4 sources.",
+      "poster_url": "https://archive.org/services/img/zorros_black_whip_chapter1",
+      "backdrop_url": "",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "views": 5381,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Western"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Ace Drummond",
+      "year": 1936,
+      "description": "Aviation adventure serial based on the comic strip. Chapters hosted on the Internet Archive with direct MP4 playback.",
+      "poster_url": "https://archive.org/services/img/ace_drummond1",
+      "backdrop_url": "",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "views": 3915,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z",
+      "genres": [
+        "Action",
+        "Adventure"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Planet Outlaws (Buck Rogers)",
+      "year": 1953,
+      "description": "Feature compilation of the Buck Rogers serial — a complete public-domain sci-fi adventure available as MP4 on the Internet Archive.",
+      "poster_url": "https://archive.org/services/img/planet_outlaws_ipod",
+      "backdrop_url": "",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "views": 2609,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z",
+      "genres": [
+        "Sci-Fi",
+        "Action",
+        "Adventure"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Three Stooges Classics",
+      "year": 1930,
+      "description": "A collection of classic Three Stooges shorts available as public-domain / freely hosted MP4s on the Internet Archive.",
+      "poster_url": "https://archive.org/services/img/3stooges",
+      "backdrop_url": "",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "views": 4997,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z",
+      "genres": [
+        "Comedy",
+        "Family"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Caminandes",
+      "year": 2013,
+      "description": "Blender Foundation open animated shorts (2013–2016). A llama’s misadventures in Patagonia. Creative Commons licensed, free to stream.",
+      "poster_url": "https://archive.org/services/img/Caminandes1LlamaDrama",
+      "backdrop_url": "",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "views": 3010,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Family"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Blender Open Movies",
+      "year": 2006,
+      "description": "Flagship open movies from the Blender Foundation (2006–2021). All Creative Commons licensed and free to enjoy.",
+      "poster_url": "https://archive.org/services/img/Sintel",
+      "backdrop_url": "",
+      "is_premium": 0,
+      "is_featured": 1,
+      "server_id": 1,
+      "views": 1089,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z",
+      "genres": [
+        "Animation",
+        "Sci-Fi",
+        "Fantasy"
+      ]
+    }
+  ],
+  "seasons": [
+    {
+      "id": 1,
+      "series_id": 1,
+      "season_number": 1,
+      "title": "Chapters 1–12",
+      "poster_url": "https://archive.org/services/img/flash_gordon_ep1",
+      "created_at": "2026-12-04T11:36:17.489Z"
+    },
+    {
+      "id": 2,
+      "series_id": 2,
+      "season_number": 1,
+      "title": "Season 1",
+      "poster_url": "https://archive.org/services/img/zorros_black_whip_chapter1",
+      "created_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 3,
+      "series_id": 3,
+      "season_number": 1,
+      "title": "Season 1",
+      "poster_url": "https://archive.org/services/img/ace_drummond1",
+      "created_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 4,
+      "series_id": 4,
+      "season_number": 1,
+      "title": "Feature",
+      "poster_url": "https://archive.org/services/img/planet_outlaws_ipod",
+      "created_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 5,
+      "series_id": 5,
+      "season_number": 1,
+      "title": "Shorts",
+      "poster_url": "https://archive.org/services/img/3stooges",
+      "created_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 6,
+      "series_id": 6,
+      "season_number": 1,
+      "title": "Open Shorts",
+      "poster_url": "https://archive.org/services/img/Caminandes1LlamaDrama",
+      "created_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 7,
+      "series_id": 7,
+      "season_number": 1,
+      "title": "Open Features & Shorts",
+      "poster_url": "https://archive.org/services/img/Sintel",
+      "created_at": "2026-12-04T11:36:17.493Z"
+    }
+  ],
+  "episodes": [
+    {
+      "id": 1,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "The Purple Death",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon_ep1",
+      "archive_id": "flash_gordon_ep1",
+      "download_url": "https://archive.org/download/flash_gordon_ep1/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 2,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "Freezing Torture",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon2",
+      "archive_id": "flash_gordon2",
+      "download_url": "https://archive.org/download/flash_gordon2/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 3,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "Walking Bombs",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon4",
+      "archive_id": "flash_gordon4",
+      "download_url": "https://archive.org/download/flash_gordon4/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 4,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "The Destroying Ray",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon5",
+      "archive_id": "flash_gordon5",
+      "download_url": "https://archive.org/download/flash_gordon5/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 5,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "The Palace of Evil",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon8",
+      "archive_id": "flash_gordon8",
+      "download_url": "https://archive.org/download/flash_gordon8/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 6,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "Climbing Disaster",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon9",
+      "archive_id": "flash_gordon9",
+      "download_url": "https://archive.org/download/flash_gordon9/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 7,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "The Land of the Dead",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon10",
+      "archive_id": "flash_gordon10",
+      "download_url": "https://archive.org/download/flash_gordon10/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 8,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 8,
+      "title": "The Fiery Tempest",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon11",
+      "archive_id": "flash_gordon11",
+      "download_url": "https://archive.org/download/flash_gordon11/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 9,
+      "series_id": 1,
+      "season_id": 1,
+      "season_number": 1,
+      "episode_number": 9,
+      "title": "Death of a World / Doom of the Universe",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/flash_gordon12",
+      "archive_id": "flash_gordon12",
+      "download_url": "https://archive.org/download/flash_gordon12/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 10,
+      "series_id": 2,
+      "season_id": 2,
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "The Masked Avenger",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/zorros_black_whip_chapter1",
+      "archive_id": "zorros_black_whip_chapter1",
+      "download_url": "https://archive.org/download/zorros_black_whip_chapter1/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 11,
+      "series_id": 2,
+      "season_id": 2,
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "Tomb of Terror",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/zorros_black_whip_chapter2",
+      "archive_id": "zorros_black_whip_chapter2",
+      "download_url": "https://archive.org/download/zorros_black_whip_chapter2/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 12,
+      "series_id": 2,
+      "season_id": 2,
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "Mob Murder",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/zorros_black_whip_chapter3",
+      "archive_id": "zorros_black_whip_chapter3",
+      "download_url": "https://archive.org/download/zorros_black_whip_chapter3/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 13,
+      "series_id": 2,
+      "season_id": 2,
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "Detour to Death",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/zorros_black_whip_chapter4",
+      "archive_id": "zorros_black_whip_chapter4",
+      "download_url": "https://archive.org/download/zorros_black_whip_chapter4/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 14,
+      "series_id": 2,
+      "season_id": 2,
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "Take Off That Mask!",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/zorros_black_whip_chapter5",
+      "archive_id": "zorros_black_whip_chapter5",
+      "download_url": "https://archive.org/download/zorros_black_whip_chapter5/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 15,
+      "series_id": 2,
+      "season_id": 2,
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "Fatal Gold",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/zorros_black_whip_chapter6",
+      "archive_id": "zorros_black_whip_chapter6",
+      "download_url": "https://archive.org/download/zorros_black_whip_chapter6/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.490Z",
+      "updated_at": "2026-12-04T11:36:17.490Z"
+    },
+    {
+      "id": 16,
+      "series_id": 3,
+      "season_id": 3,
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "Where East Meets West",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/ace_drummond1",
+      "archive_id": "ace_drummond1",
+      "download_url": "https://archive.org/download/ace_drummond1/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.491Z",
+      "updated_at": "2026-12-04T11:36:17.491Z"
+    },
+    {
+      "id": 17,
+      "series_id": 3,
+      "season_id": 3,
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "The Invisible Enemy",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/ace_drummond2",
+      "archive_id": "ace_drummond2",
+      "download_url": "https://archive.org/download/ace_drummond2/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.491Z",
+      "updated_at": "2026-12-04T11:36:17.491Z"
+    },
+    {
+      "id": 18,
+      "series_id": 3,
+      "season_id": 3,
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "The Sacred Jewel of Genghis Khan",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/ace_drummond3",
+      "archive_id": "ace_drummond3",
+      "download_url": "https://archive.org/download/ace_drummond3/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 19,
+      "series_id": 3,
+      "season_id": 3,
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "The Menace from the Sky",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/ace_drummond4",
+      "archive_id": "ace_drummond4",
+      "download_url": "https://archive.org/download/ace_drummond4/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 20,
+      "series_id": 3,
+      "season_id": 3,
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "The Race for Life",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/ace_drummond6",
+      "archive_id": "ace_drummond6",
+      "download_url": "https://archive.org/download/ace_drummond6/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 21,
+      "series_id": 3,
+      "season_id": 3,
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "The Flying Coffin",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/ace_drummond7",
+      "archive_id": "ace_drummond7",
+      "download_url": "https://archive.org/download/ace_drummond7/",
+      "server_id": 1,
+      "intro_end_sec": 35,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 22,
+      "series_id": 4,
+      "season_id": 4,
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "Planet Outlaws",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/planet_outlaws_ipod",
+      "archive_id": "planet_outlaws_ipod",
+      "download_url": "https://archive.org/download/planet_outlaws_ipod/",
+      "server_id": 1,
+      "intro_end_sec": 50,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 23,
+      "series_id": 5,
+      "season_id": 5,
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "Three Stooges Volume (Archive Collection)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/3stooges",
+      "archive_id": "3stooges",
+      "download_url": "https://archive.org/download/3stooges/",
+      "server_id": 1,
+      "intro_end_sec": 10,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 24,
+      "series_id": 6,
+      "season_id": 6,
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "Llama Drama",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/Caminandes1LlamaDrama",
+      "archive_id": "Caminandes1LlamaDrama",
+      "download_url": "https://archive.org/download/Caminandes1LlamaDrama/",
+      "server_id": 1,
+      "intro_end_sec": 5,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 25,
+      "series_id": 6,
+      "season_id": 6,
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "Gran Dillama",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/Caminandes2GranDillama",
+      "archive_id": "Caminandes2GranDillama",
+      "download_url": "https://archive.org/download/Caminandes2GranDillama/",
+      "server_id": 1,
+      "intro_end_sec": 5,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 26,
+      "series_id": 6,
+      "season_id": 6,
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "Llamigos",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/CaminandesLlamigos",
+      "archive_id": "CaminandesLlamigos",
+      "download_url": "https://archive.org/download/CaminandesLlamigos/",
+      "server_id": 1,
+      "intro_end_sec": 5,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.492Z",
+      "updated_at": "2026-12-04T11:36:17.492Z"
+    },
+    {
+      "id": 27,
+      "series_id": 7,
+      "season_id": 7,
+      "season_number": 1,
+      "episode_number": 1,
+      "title": "Elephants Dream (2006)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/ElephantsDream",
+      "archive_id": "ElephantsDream",
+      "download_url": "https://archive.org/download/ElephantsDream/",
+      "server_id": 1,
+      "intro_end_sec": 20,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z"
+    },
+    {
+      "id": 28,
+      "series_id": 7,
+      "season_id": 7,
+      "season_number": 1,
+      "episode_number": 2,
+      "title": "Big Buck Bunny (2008)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/big_buck_bunny_1080p_stereo",
+      "archive_id": "big_buck_bunny_1080p_stereo",
+      "download_url": "https://archive.org/download/big_buck_bunny_1080p_stereo/",
+      "server_id": 1,
+      "intro_end_sec": 15,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z"
+    },
+    {
+      "id": 29,
+      "series_id": 7,
+      "season_id": 7,
+      "season_number": 1,
+      "episode_number": 3,
+      "title": "Sintel (2010)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/Sintel",
+      "archive_id": "Sintel",
+      "download_url": "https://archive.org/download/Sintel/",
+      "server_id": 1,
+      "intro_end_sec": 25,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z"
+    },
+    {
+      "id": 30,
+      "series_id": 7,
+      "season_id": 7,
+      "season_number": 1,
+      "episode_number": 4,
+      "title": "Tears of Steel (2012)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/Tears-of-Steel",
+      "archive_id": "Tears-of-Steel",
+      "download_url": "https://archive.org/download/Tears-of-Steel/",
+      "server_id": 1,
+      "intro_end_sec": 30,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z"
+    },
+    {
+      "id": 31,
+      "series_id": 7,
+      "season_id": 7,
+      "season_number": 1,
+      "episode_number": 5,
+      "title": "Cosmos Laundromat (2015)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/CosmosLaundromatFirstCycle",
+      "archive_id": "CosmosLaundromatFirstCycle",
+      "download_url": "https://archive.org/download/CosmosLaundromatFirstCycle/",
+      "server_id": 1,
+      "intro_end_sec": 20,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z"
+    },
+    {
+      "id": 32,
+      "series_id": 7,
+      "season_id": 7,
+      "season_number": 1,
+      "episode_number": 6,
+      "title": "Coffee Run (2020)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/coffee-run",
+      "archive_id": "coffee-run",
+      "download_url": "https://archive.org/download/coffee-run/",
+      "server_id": 1,
+      "intro_end_sec": 10,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z"
+    },
+    {
+      "id": 33,
+      "series_id": 7,
+      "season_id": 7,
+      "season_number": 1,
+      "episode_number": 7,
+      "title": "Sprite Fright (2021)",
+      "description": "",
+      "duration_sec": 1200,
+      "poster_url": "",
+      "stream_url": "https://archive.org/embed/sprite-fright",
+      "archive_id": "sprite-fright",
+      "download_url": "https://archive.org/download/sprite-fright/",
+      "server_id": 1,
+      "intro_end_sec": 10,
+      "credits_start_sec": 1100,
+      "is_premium": 0,
+      "views": 0,
+      "created_at": "2026-12-04T11:36:17.493Z",
+      "updated_at": "2026-12-04T11:36:17.493Z"
+    }
+  ],
+  "episode_history": [],
+  "settings": {
+    "site_name": "K STREAMS",
+    "site_tagline": "Stream the Extraordinary",
+    "logo_url": "/images/logo.svg",
+    "homepage_hero_title": "Welcome to K STREAMS",
+    "homepage_hero_subtitle": "Free public-domain classics and authorized streams. Golden cinema, zero paywall on open titles.",
+    "membership_info": "Upgrade to Premium for unlimited access to exclusive titles."
+  },
+  "activity_logs": [],
+  "nextId": {
+    "users": 2,
+    "movies": 36,
+    "servers": 7,
+    "watch_history": 1,
+    "activity_logs": 1,
+    "youtube_downloads": 1,
+    "series": 8,
+    "seasons": 8,
+    "episodes": 34,
+    "episode_history": 1
+  }
+}

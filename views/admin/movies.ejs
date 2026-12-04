@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin">Overview</a>
+    <a href="/admin/movies" class="active">Movies</a>
+    <a href="/admin/servers">Servers</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/settings">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem">
+      <h1>Manage Movies</h1>
+      <a href="/admin/movies/new" class="btn btn-gold">+ Add Movie</a>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Access</th>
+            <th>Featured</th>
+            <th>Server</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!movies.length) { %>
+            <tr><td colspan="6" style="text-align:center;color:var(--text-dim)">No movies yet. Add your first title.</td></tr>
+          <% } %>
+          <% movies.forEach(m => { %>
+            <tr>
+              <td><strong><%= m.title %></strong></td>
+              <td><%= m.year || '—' %></td>
+              <td><% if (m.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %></td>
+              <td><%= m.is_featured ? 'Yes' : '—' %></td>
+              <td><%= m.server_name || '—' %></td>
+              <td class="actions">
+                <a href="/movies/<%= m.id %>" class="btn btn-ghost btn-sm" target="_blank">View</a>
+                <a href="/admin/movies/<%= m.id %>/edit" class="btn btn-ghost btn-sm">Edit</a>
+                <form action="/admin/movies/<%= m.id %>/delete" method="post" style="display:inline" onsubmit="return confirm('Delete this movie permanently?')">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

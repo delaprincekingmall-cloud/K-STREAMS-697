@@ -1,0 +1,112 @@
+<%- include('../partials/header') %>
+
+<div class="watch-page" id="watchPage"
+  data-series-id="<%= series.id %>"
+  data-episode-id="<%= episode.id %>"
+  data-next-id="<%= nextEp ? nextEp.id : '' %>"
+  data-next-title="<%= nextEp ? ('S' + nextEp.season_number + 'E' + nextEp.episode_number + ' · ' + nextEp.title) : '' %>"
+  data-intro-end="<%= episode.intro_end_sec || 0 %>"
+  data-credits-start="<%= episode.credits_start_sec || '' %>"
+  data-can-watch="<%= canWatch ? '1' : '0' %>"
+  data-resume="<%= progress || 0 %>">
+
+  <div class="watch-topbar">
+    <a href="/series/<%= series.id %>" class="watch-back">← <%= series.title %></a>
+    <div class="watch-ep-label">S<%= episode.season_number %>:E<%= episode.episode_number %> “<%= episode.title %>”</div>
+    <div class="watch-top-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="btnEpisodes">Episodes</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnDownloadEp">↓ Download</button>
+      <% if (nextEp) { %>
+        <a class="btn btn-gold btn-sm" href="/series/<%= series.id %>/watch/<%= nextEp.id %>">Next episode →</a>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (!canWatch) { %>
+    <div class="player-message" style="min-height:50vh">
+      <h3><%= isLoggedIn ? 'Premium Required' : 'Sign in required' %></h3>
+      <p>This episode needs <%= isLoggedIn ? 'a Premium membership' : 'an account' %>.</p>
+      <a href="<%= isLoggedIn ? '/profile' : '/login?redirect=/series/' + series.id + '/watch/' + episode.id %>" class="btn btn-gold" style="margin-top:1rem">
+        <%= isLoggedIn ? 'View Membership' : 'Sign In' %>
+      </a>
+    </div>
+  <% } else { %>
+    <div class="ks-series-player" id="seriesPlayer">
+      <div class="ks-sp-video-wrap" id="spVideoWrap">
+        <video id="spVideo" playsinline preload="metadata"></video>
+
+        <div class="ks-sp-top">
+          <button type="button" class="ks-sp-back" id="spBack" title="Back">←</button>
+          <div class="ks-sp-title">S<%= episode.season_number %>:E<%= episode.episode_number %> “<%= episode.title %>”</div>
+        </div>
+
+        <div class="ks-sp-loading" id="spLoading" hidden aria-label="Loading video"><span class="ks-cinema-spinner"></span></div>
+
+        <div class="ks-sp-center" id="spCenter">
+          <button type="button" class="ks-skip ks-back" id="spRewind" title="Back 10 seconds"><span>↶</span><small>10</small></button>
+          <button type="button" class="ks-center-play" id="spPlay" title="Play / Pause"><span>▶</span></button>
+          <button type="button" class="ks-skip ks-forward" id="spForward" title="Forward 10 seconds"><span>↷</span><small>10</small></button>
+        </div>
+
+        <button type="button" class="ks-sp-skip-intro" id="spSkipIntro" hidden>Skip Intro</button>
+        <div class="ks-sp-next-card" id="spNextCard" hidden>
+          <div class="ks-sp-next-label">Next episode</div>
+          <div class="ks-sp-next-title" id="spNextTitle"></div>
+          <div class="ks-sp-next-actions">
+            <button type="button" class="btn btn-gold" id="spNextPlay">▶ Play</button>
+            <button type="button" class="btn btn-ghost" id="spNextCancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="ks-sp-controls" id="spControls">
+          <div class="ks-sp-seek-wrap">
+            <input class="ks-sp-seek" id="spSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+            <div class="ks-sp-seek-fill" id="spSeekFill"></div>
+          </div>
+          <div class="ks-sp-control-row">
+            <button type="button" id="spBottomPlay" title="Play / Pause">▶</button>
+            <span class="ks-sp-time" id="spTime">0:00 / 0:00</span>
+            <span class="ks-control-spacer"></span>
+            <button type="button" id="spMute" title="Mute">🔊</button>
+            <input class="ks-sp-volume" id="spVolume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+            <select id="spSpeed" aria-label="Speed">
+              <option value="0.5">0.5×</option>
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+            <button type="button" id="spFullscreen" title="Fullscreen">⛶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="epDownloadPanel" class="download-panel" hidden style="max-width:960px;margin:1rem auto"></div>
+  <% } %>
+
+  <aside class="episodes-drawer" id="episodesDrawer" hidden>
+    <div class="episodes-drawer-head">
+      <strong>Episodes</strong>
+      <button type="button" id="closeEpisodes">✕</button>
+    </div>
+    <div class="episodes-drawer-body">
+      <% seasons.forEach(season => { %>
+        <div class="drawer-season">
+          <h4><%= season.title || ('Season ' + season.season_number) %></h4>
+          <% season.episodes.forEach(ep => { %>
+            <a class="drawer-ep <%= ep.id === episode.id ? 'active' : '' %>"
+               href="/series/<%= series.id %>/watch/<%= ep.id %>">
+              <span class="drawer-ep-num"><%= ep.episode_number %></span>
+              <span class="drawer-ep-title"><%= ep.title %></span>
+            </a>
+          <% }) %>
+        </div>
+      <% }) %>
+    </div>
+  </aside>
+</div>
+
+<script src="/js/series-player.js"></script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+<div class="admin-layout">
+  <nav class="admin-sidebar">
+    <a href="/admin">Overview</a>
+    <a href="/admin/movies">Movies</a>
+    <a href="/admin/series">Series</a>
+    <a href="/admin/servers" class="active">Servers</a>
+    <a href="/admin/users">Users</a>
+    <a href="/admin/settings">Settings</a>
+    <a href="/" style="margin-top:1rem;color:var(--text-dim)">← Back to site</a>
+  </nav>
+  <div class="admin-content">
+    <h1 style="margin-bottom:1.25rem"><%= server && server.id ? 'Edit Server' : 'Add Server' %></h1>
+    <% if (error) { %><div class="form-error"><%= error %></div><% } %>
+    <form class="admin-form" method="post" action="<%= server && server.id ? '/admin/servers/' + server.id : '/admin/servers' %>">
+      <div class="form-group">
+        <label for="name">Server Name *</label>
+        <input type="text" id="name" name="name" required value="<%= server ? server.name : '' %>" placeholder="My Media Server">
+      </div>
+      <div class="form-group">
+        <label for="base_url">Base URL *</label>
+        <input type="url" id="base_url" name="base_url" required value="<%= server ? server.base_url : '' %>" placeholder="https://media.example.com/streams">
+      </div>
+      <div class="form-group">
+        <label for="type">Server Type</label>
+        <select id="type" name="type">
+          <option value="mp4" <%= !server || server.type === 'mp4' ? 'selected' : '' %>>Direct MP4</option>
+          <option value="hls" <%= server && server.type === 'hls' ? 'selected' : '' %>>HLS / m3u8</option>
+          <option value="direct" <%= server && server.type === 'direct' ? 'selected' : '' %>>Direct URL</option>
+          <option value="other" <%= server && server.type === 'other' ? 'selected' : '' %>>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="notes">Notes (private)</label>
+        <textarea id="notes" name="notes" placeholder="Internal notes, credentials location, etc. Never exposed to users."><%= server ? (server.notes || '') : '' %></textarea>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="is_active" name="is_active" value="1" <%= !server || server.is_active ? 'checked' : '' %>>
+        <label for="is_active">Active / Enabled</label>
+      </div>
+      <div style="display:flex;gap:0.75rem;margin-top:1.25rem">
+        <button type="submit" class="btn btn-gold"><%= server && server.id ? 'Save Changes' : 'Create Server' %></button>
+        <a href="/admin/servers" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
